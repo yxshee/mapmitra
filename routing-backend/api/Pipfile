@@ -4,9 +4,9 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-geopandas = "*"
+geopandas = ">=1.1.2"
 shapely = "*"
-requests = "*"
+requests = ">=2.33.0"
 fastapi = {extras = ["standard"], version = "*"}
 
 [dev-packages]
