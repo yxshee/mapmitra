@@ -1,5 +1,6 @@
 import requests
 import geopandas as gpd
+import pandas as pd
 from shapely.geometry import Point
 import math
 
@@ -25,7 +26,7 @@ def find_nearby_landmarks(lat, lng, radius=50):
             "distance": landmark.geometry.distance(point.iloc[0])  # Calculate and include the distance
         }
         for _, landmark in nearby.iterrows()
-        if landmark.get("name") is not None
+        if pd.notna(landmark.get("name"))
     ]
 
 def process_route(route):
